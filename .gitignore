@@ -1,0 +1,14 @@
+# Node modules
+node_modules/
+
+# Firebase
+.firebase/
+firebase-debug.log
+*.env
+.env.*
+.DS_Store # macOS specific
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.idea/ # IDE specific files
+.vscode/ # VS Code specific files (optional, depends if you want to share settings)

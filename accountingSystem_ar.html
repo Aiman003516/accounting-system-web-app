@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الإدارة المتكاملة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Arial', 'sans-serif'],
+                        arabic: ['Tajawal', 'Noto Sans Arabic', 'sans-serif'], // Using Tajawal for Arabic
+                    },
+                    colors: {
+                        'primary-dark': '#0F3D3E',   /* Dark Teal/Green */
+                        'primary-medium': '#467373', /* Medium Teal/Green */
+                        'primary-light': '#D2E8E3',  /* Light Teal/Cyan */
+                        'text-light': '#FFFFFF',
+                        'text-dark': '#333333',
+                        'primary-medium-hover': '#3a6161', // Slightly darker shade of primary-medium
+                        'primary-light-hover': '#b8d0cb',   // Slightly darker shade of primary-light
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Apply Tajawal font to the body for Arabic text by default */
+        body {
+            font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+        }
+        /* Ensure icons or specific non-Arabic text can still use 'Inter' or 'sans' if needed */
+        .font-english { /* Example class if you need to switch font for some elements */
+            font-family: 'Inter', Arial, sans-serif;
+        }
+    </style>
+
+
+    <script type="text/javascript" src="https://cdn.weglot.com/weglot.min.js"></script>
+    <script>
+        // IMPORTANT: Replace 'YOUR_WEGLOT_API_KEY' with your actual Weglot API Key.
+        const weglotApiKey = 'YOUR_WEGLOT_API_KEY'; 
+
+        if (weglotApiKey === 'YOUR_WEGLOT_API_KEY' || !weglotApiKey) {
+            console.error("Weglot API Key is not set. Please replace 'YOUR_WEGLOT_API_KEY' with your actual key from your Weglot dashboard.");
+        } else {
+            Weglot.initialize({
+                api_key: weglotApiKey,
+                original_language: 'ar', // Original language of your website is Arabic
+                destination_languages: ['en'] // Example: Target language English
+            });
+        }
+    </script>
+</head>
+<body class="antialiased bg-primary-light text-text-dark flex flex-col min-h-screen">
+    <header class="bg-primary-dark shadow-md py-4 sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl flex items-center justify-between">
+            <h1 class="text-3xl font-bold text-text-light md:ml-8">دفاتر</h1> 
+            <nav id="navLinks" class="hidden md:flex flex-col md:flex-row md:items-center w-full md:w-auto absolute md:static top-full left-0 right-0 md:top-auto md:left-auto md:right-auto bg-primary-dark md:bg-transparent shadow-lg md:shadow-none p-6 md:p-0 z-40 md:z-auto transition-all duration-300 ease-in-out md:flex-grow md:justify-center">
+                <ul class="flex flex-col md:flex-row md:space-x-6 md:space-x-reverse text-center md:text-right w-full md:w-auto">
+                    <li><a href="#features" class="block py-2 px-3 text-text-light hover:text-primary-light font-medium rounded-md transition-colors">المميزات</a></li>
+                    <li><a href="#pricing" class="block py-2 px-3 text-text-light hover:text-primary-light font-medium rounded-md transition-colors">الأسعار</a></li>
+                    <li><a href="#about" class="block py-2 px-3 text-text-light hover:text-primary-light font-medium rounded-md transition-colors">من نحن</a></li>
+                    <li><a href="#contact" class="block py-2 px-3 text-text-light hover:text-primary-light font-medium rounded-md transition-colors">اتصل بنا</a></li>
+                </ul>
+                <div class="auth-buttons-mobile md:hidden mt-6 pt-6 border-t border-primary-medium space-y-3">
+                    <a href="login.html" class="block w-full px-5 py-2.5 rounded-lg font-semibold bg-primary-medium text-text-light hover:bg-primary-medium-hover transition duration-300 text-center">تسجيل الدخول</a>
+                    <a href="signup.html" class="block w-full px-5 py-2.5 rounded-lg font-semibold bg-primary-light text-primary-dark hover:bg-primary-light-hover transition duration-300 text-center">التسجيل</a>
+                </div>
+            </nav>
+
+            <div class="auth-buttons-desktop hidden md:flex items-center md:space-x-2 md:space-x-reverse">
+                <a href="login.html" class="px-4 py-2 rounded-md font-semibold bg-primary-medium text-text-light hover:bg-primary-medium-hover transition duration-300">تسجيل الدخول</a>
+                <a href="signup.html" class="px-4 py-2 rounded-md font-semibold bg-primary-light text-primary-dark hover:bg-primary-light-hover transition duration-300">التسجيل</a>
+            </div>
+
+            <button class="menu-toggle md:hidden text-text-light hover:text-primary-light focus:outline-none focus:ring-2 focus:ring-primary-light rounded-lg p-2" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <svg class="w-6 h-6 current-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="hamburgerIcon"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                <svg class="w-6 h-6 current-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="closeIcon"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <section class="hero bg-primary-medium text-text-light py-20 text-center">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+                <h2 class="text-4xl sm:text-5xl font-extrabold mb-4 leading-tight text-primary-light">منصة الإدارة المتكاملة</h2>
+                <p class="text-lg sm:text-xl mb-8 max-w-3xl mx-auto">أتمتة عملياتك الإدارية بأدوات متقدمة لضمان الكفاءة وزيادة الإنتاجية. ابدأ اليوم!</p>
+                <a href="signup.html" class="cta-button inline-block bg-primary-dark text-primary-light font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-primary-light hover:text-primary-dark transition duration-300 border-2 border-primary-light hover:border-primary-dark">ابدأ مجانًا اليوم</a>
+            </div>
+        </section>
+
+        <section id="features" class="features py-16 bg-primary-light">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+                <h3 class="text-3xl font-bold text-center mb-12 text-primary-dark">ميزات المنصة</h3>
+                <div class="features-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="feature-item bg-white p-6 rounded-xl shadow-lg text-right transform hover:scale-105 transition duration-300 flex flex-col">
+                        <div class="icon text-5xl mb-4 text-primary-medium">📊</div>
+                        <h4 class="text-xl font-semibold mb-2 text-primary-dark">تحليلات متقدمة</h4>
+                        <p class="text-text-dark flex-grow">احصل على رؤى قيمة لبياناتك باستخدام أدوات التحليلات الشاملة والتقارير المخصصة لدينا.</p>
+                    </div>
+                    <div class="feature-item bg-white p-6 rounded-xl shadow-lg text-right transform hover:scale-105 transition duration-300 flex flex-col">
+                        <div class="icon text-5xl mb-4 text-primary-medium">⚙️</div>
+                        <h4 class="text-xl font-semibold mb-2 text-primary-dark">أتمتة سير العمل</h4>
+                        <p class="text-text-dark flex-grow">بسّط عملياتك وقلل العمل اليدوي عن طريق أتمتة المهام المتكررة والموافقات.</p>
+                    </div>
+                    <div class="feature-item bg-white p-6 rounded-xl shadow-lg text-right transform hover:scale-105 transition duration-300 flex flex-col">
+                        <div class="icon text-5xl mb-4 text-primary-medium">📄</div>
+                        <h4 class="text-xl font-semibold mb-2 text-primary-dark">قوالب قابلة للتخصيص</h4>
+                        <p class="text-text-dark flex-grow">صمم المنصة لتلبية احتياجاتك الخاصة بقوالب مرنة ووحدات قابلة للتكوين.</p>
+                    </div>
+                    <div class="feature-item bg-white p-6 rounded-xl shadow-lg text-right transform hover:scale-105 transition duration-300 flex flex-col">
+                        <div class="icon text-5xl mb-4 text-primary-medium">🔒</div>
+                        <h4 class="text-xl font-semibold mb-2 text-primary-dark">آمنة وموثوقة</h4>
+                        <p class="text-text-dark flex-grow">بياناتك محمية بأعلى تدابير الأمان، مما يضمن الموثوقية وراحة البال.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="py-16 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+                <h3 class="text-3xl font-bold text-center mb-12 text-primary-dark">خطط الأسعار</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="pricing-card border border-primary-light rounded-xl shadow-lg p-8 text-center flex flex-col bg-primary-light transform hover:shadow-primary-medium/30 hover:scale-105 transition-all duration-300">
+                        <h4 class="text-2xl font-semibold text-primary-dark mb-2">الخطة الأساسية</h4>
+                        <p class="text-4xl font-bold text-primary-medium mb-4">$10<span class="text-base font-normal text-text-dark">/شهريًا</span></p>
+                        <ul class="space-y-3 text-text-dark mb-8 flex-grow text-right">
+                            <li class="flex items-center justify-end"><span class="ml-2">ميزة أساسية 1</span><svg class="w-5 h-5 text-primary-medium mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg></li>
+                            <li class="flex items-center justify-end"><span class="ml-2">ميزة أساسية 2</span><svg class="w-5 h-5 text-primary-medium mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg></li>
+                            <li class="flex items-center justify-end"><span class="ml-2">ميزة أساسية 3</span><svg class="w-5 h-5 text-primary-medium mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg></li>
+                        </ul>
+                        <button class="w-full mt-auto bg-primary-medium text-text-light font-semibold py-3 px-6 rounded-lg hover:bg-primary-medium-hover transition duration-300">اختر الخطة</button>
+                    </div>
+
+                    <div class="pricing-card border-2 border-primary-dark rounded-xl shadow-2xl p-8 text-center flex flex-col bg-white relative transform hover:scale-105 transition-all duration-300">
+                        <span class="absolute top-0 right-1/2 transform translate-x-1/2 -translate-y-1/2 bg-primary-dark text-text-light text-xs font-semibold px-3 py-1 rounded-full uppercase">الأكثر شيوعًا</span>
+                        <h4 class="text-2xl font-semibold text-primary-dark mb-2 mt-3">الخطة الاحترافية</h4>
+                        <p class="text-4xl font-bold text-primary-dark mb-4">$25<span class="text-base font-normal text-text-dark">/شهريًا</span></p>
+                        <ul class="space-y-3 text-text-dark mb-8 flex-grow text-right">
+                            <li class="flex items-center justify-end"><span class="ml-2">جميع الميزات الأساسية</span><svg class="w-5 h-5 text-primary-dark mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg></li>
+                            <li class="flex items-center justify-end"><span class="ml-2">ميزة احترافية 1</span><svg class="w-5 h-5 text-primary-dark mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg></li>
+                            <li class="flex items-center justify-end"><span class="ml-2">ميزة احترافية 2</span><svg class="w-5 h-5 text-primary-dark mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg></li>
+                            <li class="flex items-center justify-end"><span class="ml-2">دعم ذو أولوية</span><svg class="w-5 h-5 text-primary-dark mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg></li>
+                        </ul>
+                        <button class="w-full mt-auto bg-primary-dark text-text-light font-semibold py-3 px-6 rounded-lg hover:bg-opacity-90 transition duration-300">اختر الخطة</button>
+                    </div>
+
+                    <div class="pricing-card border border-primary-light rounded-xl shadow-lg p-8 text-center flex flex-col bg-primary-light transform hover:shadow-primary-medium/30 hover:scale-105 transition-all duration-300">
+                        <h4 class="text-2xl font-semibold text-primary-dark mb-2">الخطة المتقدمة</h4>
+                        <p class="text-4xl font-bold text-primary-medium mb-4">$45<span class="text-base font-normal text-text-dark">/شهريًا</span></p>
+                        <ul class="space-y-3 text-text-dark mb-8 flex-grow text-right">
+                            <li class="flex items-center justify-end"><span class="ml-2">جميع الميزات الاحترافية</span><svg class="w-5 h-5 text-primary-medium mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg></li>
+                            <li class="flex items-center justify-end"><span class="ml-2">ميزة متقدمة 1</span><svg class="w-5 h-5 text-primary-medium mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg></li>
+                            <li class="flex items-center justify-end"><span class="ml-2">ميزة متقدمة 2</span><svg class="w-5 h-5 text-primary-medium mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg></li>
+                            <li class="flex items-center justify-end"><span class="ml-2">دعم مخصص 24/7</span><svg class="w-5 h-5 text-primary-medium mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg></li>
+                        </ul>
+                        <button class="w-full mt-auto bg-primary-medium text-text-light font-semibold py-3 px-6 rounded-lg hover:bg-primary-medium-hover transition duration-300">اختر الخطة</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-16 bg-primary-light">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+                <h3 class="text-3xl font-bold text-center mb-12 text-primary-dark">من نحن</h3>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="text-right">
+                        <h4 class="text-2xl font-semibold text-primary-dark mb-4">مهمتنا</h4>
+                        <p class="text-text-dark mb-6 leading-relaxed">
+                            نسعى في "دفاتر" لتمكين الشركات والمؤسسات من خلال توفير حلول إدارية مبتكرة ومتكاملة تسهم في تبسيط العمليات وتعزيز الكفاءة. نهدف إلى أن نكون الشريك التقني الموثوق الذي يساعد عملائنا على تحقيق النمو والنجاح المستدام.
+                        </p>
+                        <h4 class="text-2xl font-semibold text-primary-dark mb-4">رؤيتنا</h4>
+                        <p class="text-text-dark leading-relaxed">
+                            أن نصبح الرواد في مجال توفير منصات الإدارة الذكية والمتكاملة في المنطقة، من خلال الابتكار المستمر وتقديم قيمة استثنائية لعملائنا ومجتمعاتنا.
+                        </p>
+                    </div>
+                    <div>
+                        <img src="https://via.placeholder.com/600x400/D2E8E3/0F3D3E?text=فريقنا+المبدع" alt="فريق دفاتر" class="rounded-xl shadow-lg w-full h-auto object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-16 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+                <h3 class="text-3xl font-bold text-center mb-12 text-primary-dark">اتصل بنا</h3>
+                <div class="max-w-3xl mx-auto bg-primary-light p-8 sm:p-10 rounded-xl shadow-xl">
+                    <form action="#" method="POST" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-primary-dark text-right">الاسم الكامل</label>
+                            <input type="text" name="name" id="name" autocomplete="name" required class="mt-1 block w-full px-4 py-2.5 border border-primary-medium rounded-md shadow-sm focus:ring-primary-dark focus:border-primary-dark sm:text-sm text-right" placeholder="اسمك الكامل">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-primary-dark text-right">البريد الإلكتروني</label>
+                            <input type="email" name="email" id="email" autocomplete="email" required class="mt-1 block w-full px-4 py-2.5 border border-primary-medium rounded-md shadow-sm focus:ring-primary-dark focus:border-primary-dark sm:text-sm text-right" placeholder="you@example.com">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-primary-dark text-right">الموضوع</label>
+                            <input type="text" name="subject" id="subject" required class="mt-1 block w-full px-4 py-2.5 border border-primary-medium rounded-md shadow-sm focus:ring-primary-dark focus:border-primary-dark sm:text-sm text-right" placeholder="موضوع رسالتك">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-primary-dark text-right">الرسالة</label>
+                            <textarea id="message" name="message" rows="5" required class="mt-1 block w-full px-4 py-2.5 border border-primary-medium rounded-md shadow-sm focus:ring-primary-dark focus:border-primary-dark sm:text-sm text-right" placeholder="اكتب رسالتك هنا..."></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="w-full flex justify-center py-3 px-6 border border-transparent rounded-lg shadow-sm text-base font-medium text-text-light bg-primary-dark hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-dark transition-colors">
+                                إرسال الرسالة
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-primary-dark text-primary-light py-8 text-center mt-auto">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+            <p class="text-sm">&copy; 2025 PlatformCo. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const hamburgerIcon = document.getElementById('hamburgerIcon');
+        const closeIcon = document.getElementById('closeIcon');
+
+        if (menuToggle && navLinks && hamburgerIcon && closeIcon) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('hidden'); // Main toggle for visibility
+                // Ensure flex is applied when not hidden for layout (it has flex-col by default)
+                if (!navLinks.classList.contains('hidden')) {
+                    navLinks.classList.add('flex'); 
+                } else {
+                    navLinks.classList.remove('flex');
+                }
+                
+                const isExpanded = !navLinks.classList.contains('hidden');
+                menuToggle.setAttribute('aria-expanded', isExpanded.toString());
+
+                // Toggle icons
+                hamburgerIcon.classList.toggle('hidden', isExpanded);
+                closeIcon.classList.toggle('hidden', !isExpanded);
+            });
+
+            // Close mobile menu when a nav link is clicked (for SPA-like behavior or same-page links)
+            navLinks.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    if (window.innerWidth < 768) { // md breakpoint in Tailwind
+                        navLinks.classList.add('hidden');
+                        navLinks.classList.remove('flex');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                        hamburgerIcon.classList.remove('hidden');
+                        closeIcon.classList.add('hidden');
+                    }
+                });
+            });
+        }
+
+        // Other JavaScript for things like:
+        // - Form validation for the contact form
+        // - API calls for dynamic content (if any)
+        // - Animations or interactive elements
+        // - Event tracking
+    </script>
+</body>
+</html>

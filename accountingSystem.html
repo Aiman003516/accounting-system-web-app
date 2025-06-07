@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrated Management Platform</title>
+    <link rel="stylesheet" href="style.css">
+ 
+</head>
+<body>
+    <div id="google_translate_element"></div>
+
+    <header>
+        <div class="container">
+            <h1>PlatformCo</h1>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                &#9776; </button>
+            <nav id="navLinks">
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="login-btn">Login</button>
+                <button class="signup-btn">Sign Up</button>
+                </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Integrated Management Platform</h2>
+                <p>Automate your administrative operations with advanced tools to ensure efficiency and increase productivity. Get started today!</p>
+                <a href="#signup" class="cta-button">Get Started for Free</a>
+                </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="container">
+                <h3>Platform Features</h3>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="icon">📊</div> <h4>Advanced Analytics</h4>
+                        <p>Gain valuable insights into your data with our comprehensive analytics tools and custom reports.</p>
+                        </div>
+                    <div class="feature-item">
+                        <div class="icon">⚙️</div>
+                        <h4>Workflow Automation</h4>
+                        <p>Streamline your processes and reduce manual work by automating repetitive tasks and approvals.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon">📄</div>
+                        <h4>Customizable Templates</h4>
+                        <p>Tailor the platform to your specific needs with flexible templates and configurable modules.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon">🔒</div>
+                        <h4>Secure & Reliable</h4>
+                        <p>Your data is protected with top-tier security measures, ensuring reliability and peace of mind.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 PlatformCo. All rights reserved.</p>
+            </div>
+    </footer>
+
+    <script>
+        //  function googleTranslateElementInit() {
+        //     new google.translate.TranslateElement(
+        //         {pageLanguage: "en"},
+        //         "google_translate_element"
+        //     )
+        // }
+
+        // Basic mobile menu toggle functionality
+        // This is where more extensive JavaScript would go.
+
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                // JavaScript: You could also change the aria-expanded attribute here for accessibility
+            });
+        }
+
+        // Other JavaScript for things like:
+        // - Form validation
+        // - API calls for dynamic content
+        // - Animations or interactive elements
+        // - Event tracking
+    </script>
+    <!-- <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script> -->
+
+
+    </body>
+</html>

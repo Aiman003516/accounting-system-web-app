@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>لوحة التحكم - دفاتر</title>
+    
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+
+    <script type="module" src="firebase_init.js"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Arial', 'sans-serif'],
+                        arabic: ['Tajawal', 'Noto Sans Arabic', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-dark': '#0F3D3E',
+                        'primary-medium': '#467373',
+                        'primary-light': '#D2E8E3',
+                        'text-light': '#FFFFFF',
+                        'text-dark': '#333333',
+                        'primary-medium-hover': '#3a6161',
+                        'primary-light-hover': '#b8d0cb',
+                        'dashboard-bg': '#F4F7F6',
+                        'card-border': '#E0E0E0',
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+        }
+        .font-english {
+            font-family: 'Inter', Arial, sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        /* Hidden content until authenticated */
+        #mainContent, #sidebar {
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        body.authenticated #mainContent, body.authenticated #sidebar {
+            opacity: 1;
+        }
+    </style>
+
+    <script type="text/javascript" src="https://cdn.weglot.com/weglot.min.js"></script>
+
+</head>
+<body>
+    <script>
+        // --- DATABASE INTERACTION WITH JAVASCRIPT ---
+
+        // Example: Reading Total Users from Firestore
+        async function fetchTotalUsers() {
+            try {
+                // DATABASE INTEGRATION POINT: Fetch a document that stores a count, or query a collection
+                const statsDoc = await db.collection("dashboardStats").doc("counts").get();
+                if (statsDoc.exists) {
+                    const data = statsDoc.data();
+                    document.getElementById('totalUsers').textContent = data.totalUsers.toLocaleString('ar-EG');
+                } else {
+                    console.log("No such document!");
+                    document.getElementById('totalUsers').textContent = 'N/A';
+                }
+            } catch (error) {
+                console.error('Error fetching total users:', error);
+                document.getElementById('totalUsers').textContent = 'خطأ';
+            }
+        }
+        fetchTotalUsers(); // Call on page load
+
+        // Example: Reading Recent Activities from Firestore
+        async function fetchRecentActivities() {
+            try {
+                // DATABASE INTEGRATION POINT: Query a collection, order, and limit
+                const activitiesSnapshot = await db.collection("activities")
+                                                    .orderBy("timestamp", "desc") // Assuming a timestamp field
+                                                    .limit(5) // Get latest 5
+                                                    .get();
+
+                const tbody = document.querySelector('#recentActivityTable tbody');
+                tbody.innerHTML = ''; // Clear existing rows
+
+                activitiesSnapshot.forEach(doc => {
+                    const activity = doc.data();
+                    const statusClass = activity.status === 'مكتمل' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800';
+                    // Check if timestamp is a Firestore Timestamp before calling toDate()
+                    const date = activity.timestamp && typeof activity.timestamp.toDate === 'function' 
+                                 ? new Date(activity.timestamp.toDate()).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' })
+                                 : 'Invalid Date'; 
+
+                    const row = `
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${activity.event}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${activity.user}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-english">${date}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">
+                                    ${activity.status}
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                    tbody.insertAdjacentHTML('beforeend', row);
+                });
+            } catch (error) {
+                console.error('Error fetching recent activities:', error);
+            }
+        }
+        fetchRecentActivities(); // Call on page load
+
+        // Example: Real-time listener (e.g., for user online/offline status, or live updates to a single metric)
+        // This is a powerful feature of Firestore.
+        // db.collection("live_metrics").doc("activeUsers").onSnapshot((doc) => {
+        //     if (doc.exists) {
+        //         const data = doc.data();
+        //         document.getElementById('activeUsersCount').textContent = data.count.toLocaleString('ar-EG');
+        //     } else {
+        //         console.log("Active users document does not exist!");
+        //     }
+        // });
+
+        // --- AUTHENTICATION EXAMPLE ---
+        // You'll need to set up authentication in the Firebase console (e.g., Email/Password)
+        // async function loginUser(email, password) {
+        //     try {
+        //         await auth.signInWithEmailAndPassword(email, password);
+        //         console.log("User logged in!");
+        //         // Redirect to dashboard or update UI
+        //     } catch (error) {
+        //         console.error("Login failed:", error.message);
+        //         // Show error to user
+        //     }
+        // }
+
+        // To protect your dashboard, you'd check auth state on page load:
+        // auth.onAuthStateChanged((user) => {
+        //     if (user) {
+        //         console.log("User is logged in:", user.uid);
+        //         // User is signed in, display dashboard content
+        //         document.body.classList.add('authenticated');
+        //         // You might want to call fetchTotalUsers() and fetchRecentActivities() here
+        //         // to ensure data is loaded only after authentication is confirmed.
+        //     } else {
+        //         console.log("No user is logged in.");
+        //         // No user is signed in, redirect to login page (e.g., window.location.href = 'login.html';)
+        //         document.body.classList.remove('authenticated');
+        //     }
+        // });
+
+        // ... Your existing Weglot script ...
+        const weglotApiKey = 'YOUR_WEGLOT_API_KEY'; 
+        if (weglotApiKey === 'YOUR_WEGLOT_API_KEY' || !weglotApiKey) {
+            console.error("Weglot API Key is not set. Please replace 'YOUR_WEGLOT_API_KEY' with your actual key from your Weglot dashboard.");
+        } else {
+            // Check if Weglot is defined before initializing (important for script order)
+            if (typeof Weglot !== 'undefined') {
+                Weglot.initialize({
+                    api_key: weglotApiKey,
+                    original_language: 'ar',
+                    destination_languages: ['en'],
+                });
+            } else {
+                console.error("Weglot script not loaded. Please ensure https://cdn.weglot.com/weglot.min.js is included BEFORE this script block.");
+            }
+        }
+    </script>
+</body>
+</html>

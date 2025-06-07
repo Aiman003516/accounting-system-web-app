@@ -1,0 +1,276 @@
+/* CSS Variables for colors */
+:root {
+    --primary-dark: #0F3D3E; /* Dark Teal/Green */
+    --primary-medium: #467373; /* Medium Teal/Green */
+    --primary-light: #D2E8E3; /* Light Teal/Cyan */
+    --text-light: #FFFFFF;
+    --text-dark: #333333;
+}
+
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: var(--primary-light);
+    color: var(--text-dark);
+    /* React JS: The entire body content could be managed by a root React component */
+    /* <div id="root"></div> */
+}
+
+        
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px 0;
+}
+
+/* Header Styling */
+header {
+    background-color: var(--primary-dark);
+    color: var(--text-light);
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    /* React JS: Header could be a reusable React component */
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+}
+
+header nav ul li {
+    margin-left: 20px;
+}
+
+header nav ul li a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+header nav ul li a:hover {
+    color: var(--primary-light);
+}
+
+.auth-buttons button {
+    margin-left: 10px;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.login-btn {
+    background-color: var(--primary-medium);
+    color: var(--text-light);
+}
+
+.login-btn:hover {
+    background-color: #3a6161; /* Slightly darker shade of primary-medium */
+}
+
+.signup-btn {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.signup-btn:hover {
+    background-color: #b8d0cb; /* Slightly darker shade of primary-light */
+}
+
+/* Mobile Menu Button */
+.menu-toggle {
+    display: none; /* Hidden by default, shown on small screens */
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 1.5rem;
+    cursor: pointer;
+    /* JavaScript: Add event listener here to toggle mobile menu visibility */
+}
+
+/* Hero Section Styling */
+.hero {
+    background-color: var(--primary-medium);
+    color: var(--text-light);
+    padding: 4rem 0;
+    text-align: center;
+    /* React JS: Hero section could be a React component */
+}
+
+.hero h2 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    color: var(--primary-light);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero .cta-button {
+    background-color: var(--primary-dark);
+    color: var(--primary-light);
+    padding: 0.8rem 2rem;
+    text-decoration: none;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-block;
+    border: 2px solid var(--primary-light);
+}
+
+.hero .cta-button:hover {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Features Section Styling */
+.features {
+    padding: 3rem 0;
+    text-align: center;
+    /* React JS: Features section, and each feature item, could be React components */
+}
+
+.features h3 {
+    font-size: 2.2rem;
+    margin-bottom: 2.5rem;
+    color: var(--primary-dark);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.feature-item {
+    background-color: #ffffff; /* White cards for contrast */
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(70, 115, 115, 0.2); /* Using primary-medium with opacity */
+}
+
+.feature-item .icon {
+    font-size: 2.5rem; /* Placeholder for icon */
+    margin-bottom: 1rem;
+    color: var(--primary-medium);
+    /* JavaScript: Could dynamically load icons or animate them */
+}
+
+.feature-item h4 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-dark);
+}
+
+.feature-item p {
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+/* Footer Styling */
+footer {
+    background-color: var(--primary-dark);
+    color: var(--primary-light);
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+    /* React JS: Footer could be a reusable React component */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    header h1 {
+        margin-bottom: 0.5rem;
+    }
+
+    header nav {
+        width: 100%;
+        /* JavaScript: This 'nav-links' element would be targeted by JS to toggle display */
+        display: none; /* Hidden by default on mobile, toggled by JS */
+    }
+
+    header nav.active { /* Class added by JS to show menu */
+        display: block;
+    }
+
+    header nav ul {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    header nav ul li {
+        margin: 10px 0;
+        text-align: center;
+    }
+
+    .auth-buttons {
+        margin-top: 1rem;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .auth-buttons button {
+        margin: 0.5rem 0;
+        width: 100%;
+    }
+
+    .menu-toggle {
+        display: block; /* Show hamburger menu */
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+    }
+
+    .hero h2 {
+        font-size: 2.2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr; /* Stack features on smaller screens */
+    }
+}
