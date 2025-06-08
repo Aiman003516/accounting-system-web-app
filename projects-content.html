@@ -1,0 +1,40 @@
+<div class="bg-white p-4 rounded-lg shadow-md mb-6 border border-card-border">
+    <h1 class="text-2xl font-bold text-text-dark">صفحة المشاريع</h1>
+    <p class="text-gray-600 mt-2">إدارة مشاريعك الحالية والمستقبلية.</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white rounded-lg shadow-md p-6 border border-card-border">
+        <h3 class="text-lg font-semibold text-gray-700 mb-2">تطوير تطبيق جوال جديد</h3>
+        <p class="text-gray-600 text-sm mb-3">حالة: <span class="text-blue-600">قيد التقدم</span></p>
+        <p class="text-gray-700 text-sm">إنشاء تطبيق جوال لنظامي iOS و Android لتحسين تجربة المستخدم.</p>
+        <button class="mt-4 px-4 py-2 bg-primary-medium text-text-light rounded-md hover:bg-primary-medium-hover transition-colors text-sm">عرض التفاصيل</button>
+    </div>
+    <div class="bg-white rounded-lg shadow-md p-6 border border-card-border">
+        <h3 class="text-lg font-semibold text-gray-700 mb-2">تجديد الموقع الإلكتروني</h3>
+        <p class="text-gray-600 text-sm mb-3">حالة: <span class="text-green-600">مكتمل</span></p>
+        <p class="text-gray-700 text-sm">تحديث تصميم ووظائف الموقع الإلكتروني لتحسين الأداء.</p>
+        <button class="mt-4 px-4 py-2 bg-primary-medium text-text-light rounded-md hover:bg-primary-medium-hover transition-colors text-sm">عرض التفاصيل</button>
+    </div>
+    <div class="bg-white rounded-lg shadow-md p-6 border border-card-border">
+        <h3 class="text-lg font-semibold text-gray-700 mb-2">حملة تسويقية جديدة</h3>
+        <p class="text-gray-600 text-sm mb-3">حالة: <span class="text-yellow-600">مخطط لها</span></p>
+        <p class="text-gray-700 text-sm">إطلاق حملة تسويقية شاملة لزيادة الوعي بالعلامة التجارية.</p>
+        <button class="mt-4 px-4 py-2 bg-primary-medium text-text-light rounded-md hover:bg-primary-medium-hover transition-colors text-sm">عرض التفاصيل</button>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-md p-6 border border-card-border mt-6">
+    <h3 class="text-lg font-semibold text-gray-700 mb-4">إضافة مشروع جديد</h3>
+    <form class="space-y-4">
+        <div>
+            <label for="projectName" class="block text-sm font-medium text-gray-700 mb-1">اسم المشروع:</label>
+            <input type="text" id="projectName" name="projectName" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-primary-medium focus:border-primary-medium">
+        </div>
+        <div>
+            <label for="projectDescription" class="block text-sm font-medium text-gray-700 mb-1">الوصف:</label>
+            <textarea id="projectDescription" name="projectDescription" rows="3" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-primary-medium focus:border-primary-medium"></textarea>
+        </div>
+        <button type="submit" class="px-4 py-2 bg-primary-dark text-text-light rounded-md hover:bg-primary-medium-hover transition-colors">إنشاء مشروع</button>
+    </form>
+</div>

@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>لوحة التحكم - دفاتر</title>
-    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - دفاتر</title>
+
     <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
 
-    <script type="module" src="firebase_init.js"></script>
+    <script src="firebase_init.js"></script>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -40,84 +42,327 @@
         .font-english {
             font-family: 'Inter', Arial, sans-serif;
         }
+        /* Custom Scrollbar Styles */
+        /* This applies to any element with .custom-scrollbar class */
         .custom-scrollbar::-webkit-scrollbar {
             width: 8px;
         }
         .custom-scrollbar::-webkit-scrollbar-track {
-            background: #e2e8f0;
+            background: #f1f1f1; /* Light grey track */
             border-radius: 10px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #888;
+            background: #467373; /* Grey scrollbar thumb */
             border-radius: 10px;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #555;
+            background: #85b7ab; /* Darker grey on hover */
         }
+
         /* Hidden content until authenticated */
-        #mainContent, #sidebar {
+        body:not(.authenticated) #mainContainer, body:not(.authenticated) #sidebar {
             opacity: 0;
             transition: opacity 0.5s ease-in-out;
         }
-        body.authenticated #mainContent, body.authenticated #sidebar {
+        body.authenticated #mainContainer, body.authenticated #sidebar {
             opacity: 1;
+        }
+
+        /* Ensuring main layout behaves correctly */
+        body {
+            display: flex; /* Make body a flex container */
+            min-height: 100vh; /* Ensure body takes full viewport height */
+            overflow: hidden; /* Prevent body from scrolling */
+        }
+
+        #sidebar {
+            flex-shrink: 0; /* Don't allow sidebar to shrink */
+            height: 100vh; /* Sidebar takes full viewport height */
+            overflow-y: auto; /* Allow sidebar to scroll if its content overflows */
+        }
+
+        #mainContainer {
+            flex-grow: 1; /* Allow main content area to take remaining space */
+            display: flex; /* Make mainContainer a flex column */
+            flex-direction: column;
+            height: 100vh; /* Main container takes full viewport height */
+            background-color: #F4F7F6; /* Dashboard background */
+        }
+
+        /* Persistent Header - Fixed at the top of mainContainer */
+        #mainContainer > div:first-child { /* Targets the first direct child of mainContainer, which is the header */
+            flex-shrink: 0; /* Prevent header from shrinking */
+            position: sticky; /* Make it sticky */
+            top: 0; /* Stick to the top */
+            z-index: 10; /* Ensure it stays above scrolling content */
+            background-color: white; /* Ensure it covers content when sticky */
+        }
+        
+        /* Dynamic Content Area - This is where the actual scrolling happens */
+        #mainContent {
+            flex-grow: 1; /* Allow mainContent to take remaining vertical space */
+            overflow-y: auto; /* This is the key: ONLY mainContent scrolls */
+            padding: 1.5rem; /* Standard Tailwind padding */
+            padding-top: 0; /* Adjust if header provides top padding */
+        }
+
+        /* Styles for the user dropdown */
+        .user-dropdown-trigger {
+            position: relative; /* Essential for positioning the absolute dropdown menu */
+            cursor: pointer;
+        }
+        .user-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 0.5rem); /* Position below the trigger with a small gap */
+            left: 0; /* Align with the left edge of the trigger */
+            min-width: 160px; /* Minimum width for the dropdown */
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+            z-index: 50; /* Ensure it's above other content */
+            overflow: hidden; /* Ensures rounded corners on inner items */
+            border: 1px solid #E0E0E0; /* Added a subtle border */
+        }
+        .user-dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #333333;
+            text-decoration: none;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .user-dropdown-menu a:hover {
+            background-color: #f1f1f1;
         }
     </style>
 
     <script type="text/javascript" src="https://cdn.weglot.com/weglot.min.js"></script>
 
 </head>
-<body>
+<body class="flex min-h-screen">
+    <div id="sidebar" class="w-64 bg-primary-dark text-text-light p-4 shadow-lg flex-shrink-0 custom-scrollbar">
+        <div class="text-2xl font-bold mb-8 text-center">دفاتر</div>
+        <nav>
+            <ul class="mb-6">
+                <li class="text-gray-400 text-sm uppercase font-semibold mb-2">عام</li>
+                <li class="mb-2">
+                    <a href="#" data-page="dashboard" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-primary-medium-hover transition-colors duration-200 bg-primary-medium">
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m0 0l-7 7m7-7v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                        الرئيسية
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <a href="#" data-page="reports" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-primary-medium-hover transition-colors duration-200">
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12h10m-10 4h10m-4-10H7m4 2V5a2 2 0 012-2h4a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2h4z"></path>
+                        </svg>
+                        التقارير
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <a href="#" data-page="tasks" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-primary-medium-hover transition-colors duration-200">
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                        المهام
+                    </a>
+                </li>
+            </ul>
+
+            <ul class="mb-6">
+                <li class="text-gray-400 text-sm uppercase font-semibold mb-2">عمليات التدقيق</li>
+                <li class="mb-2">
+                    <a href="#" data-page="projects" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-primary-medium-hover transition-colors duration-200">
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                        المشاريع
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <a href="#" data-page="templates" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-primary-medium-hover transition-colors duration-200">
+                        <svg class="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        القوالب
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <a href="#" data-page="clients" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-primary-medium-hover transition-colors duration-200">
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                        العملاء
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <a href="#" data-page="documents" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-primary-medium-hover transition-colors duration-200">
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        المستندات
+                    </a>
+                </li>
+            </ul>
+
+            <ul class="mb-6">
+                <li class="text-gray-400 text-sm uppercase font-semibold mb-2">الإدارة</li>
+                <li class="mb-2">
+                    <a href="#" data-page="users" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-primary-medium-hover transition-colors duration-200">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 ml-2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 015.25 0Z" />
+                        </svg>
+                        المستخدمين
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <a href="#" data-page="settings" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-primary-medium-hover transition-colors duration-200">
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.942 3.33.832 2.76 2.378a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.942 1.543-.832 3.33-2.378 2.76a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.942-3.33-.832-2.76-2.378a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.942-1.543.832-3.33 2.378-2.76A1.724 1.724 0 0010.325 4.317z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        الإعدادات
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="mt-auto pt-6 border-t border-primary-medium">
+            <a href="#" id="logoutButton" class="flex items-center p-3 rounded-lg hover:bg-red-700 transition-colors duration-200">
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                تسجيل الخروج
+            </a>
+        </div>
+    </div>
+
+    <div id="mainContainer" class="flex-1 bg-dashboard-bg">
+        <div class="bg-white p-4 rounded-lg shadow-md mb-6 flex justify-between items-center border border-card-border">
+            <h1 id="pageTitle" class="text-2xl font-bold text-text-dark"></h1>
+            <div class="flex items-center user-dropdown-trigger" id="userDropdownTrigger">
+                <img id="userAvatar" src="https://via.placeholder.com/40/0F3D3E/FFFFFF?text=U" alt="User Avatar" class="w-10 h-10 rounded-full object-cover ml-2">
+                <span id="userNameDisplay" class="text-gray-700">مرحباً، المدير</span>
+                <div id="userDropdownMenu" class="user-dropdown-menu hidden">
+                    <a href="#" data-page="profile">الملف الشخصي</a>
+                    <a href="#" data-page="account-settings">إعدادات الحساب</a>
+                    <a href="#" id="dropdownLogoutButton">تسجيل الخروج</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="mainContent" class="p-6">
+        </div>
+    </div>
+
     <script>
+        // Function to load content into mainContent div
+        async function loadContent(pageName) {
+            try {
+                const response = await fetch(`${pageName}-content.html`);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const content = await response.text();
+                document.getElementById('mainContent').innerHTML = content;
+
+                // Update the page title based on the loaded content
+                const pageTitles = {
+                    'dashboard': 'لوحة التحكم',
+                    'reports': 'صفحة التقارير',
+                    'tasks': 'صفحة المهام',
+                    'projects': 'صفحة المشاريع',
+                    'templates': 'صفحة القوالب',
+                    'clients': 'صفحة العملاء',
+                    'documents': 'صفحة المستندات',
+                    'users': 'صفحة المستخدمين',
+                    'settings': 'صفحة الإعدادات',
+                    'profile': 'الملف الشخصي', // Added for profile page
+                    'account-settings': 'إعدادات الحساب' // Added for account settings
+                };
+                document.getElementById('pageTitle').textContent = pageTitles[pageName] || 'اللوحة الرئيسية';
+
+
+                // Call specific functions for the loaded page if they exist
+                if (pageName === 'dashboard') {
+                    fetchTotalUsers();
+                    fetchRecentActivities();
+                }
+                // Add similar checks for other pages if they have specific JS logic
+                if (pageName === 'profile') {
+                    // You might want to populate profile data here if needed
+                    console.log('Profile page loaded. Implement data fetching if necessary.');
+                }
+                if (pageName === 'account-settings') {
+                    console.log('Account settings page loaded. Implement data fetching if necessary.');
+                }
+            } catch (error) {
+                console.error('Error loading content:', error);
+                document.getElementById('mainContent').innerHTML = '<p class="text-red-600">فشل في تحميل المحتوى. يرجى المحاولة لاحقًا.</p>';
+            }
+        }
+
+        // Function to set active sidebar link
+        function setActiveLink(activePage) {
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('bg-primary-medium');
+                link.classList.add('hover:bg-primary-medium-hover');
+            });
+            const currentActiveLink = document.querySelector(`.sidebar-link[data-page="${activePage}"]`);
+            if (currentActiveLink) {
+                currentActiveLink.classList.add('bg-primary-medium');
+                currentActiveLink.classList.remove('hover:bg-primary-medium-hover');
+            }
+        }
+
         // --- DATABASE INTERACTION WITH JAVASCRIPT ---
 
-        // Example: Reading Total Users from Firestore
         async function fetchTotalUsers() {
             try {
-                // DATABASE INTEGRATION POINT: Fetch a document that stores a count, or query a collection
-                const statsDoc = await db.collection("dashboardStats").doc("counts").get();
+                if (typeof window.db === 'undefined') {
+                    console.error('Firestore (db) is not available. Ensure firebase_init.js is loaded correctly.');
+                    return;
+                }
+                const totalUsersElement = document.getElementById('totalUsers');
+                if (!totalUsersElement) return;
+
+                const statsDoc = await window.db.collection("dashboardStats").doc("counts").get();
                 if (statsDoc.exists) {
                     const data = statsDoc.data();
-                    document.getElementById('totalUsers').textContent = data.totalUsers.toLocaleString('ar-EG');
+                    totalUsersElement.textContent = (data.totalUsers || 0).toLocaleString('ar-EG');
                 } else {
-                    console.log("No such document!");
-                    document.getElementById('totalUsers').textContent = 'N/A';
+                    totalUsersElement.textContent = 'N/A';
                 }
             } catch (error) {
                 console.error('Error fetching total users:', error);
-                document.getElementById('totalUsers').textContent = 'خطأ';
+                const totalUsersElement = document.getElementById('totalUsers');
+                if (totalUsersElement) totalUsersElement.textContent = 'خطأ';
             }
         }
-        fetchTotalUsers(); // Call on page load
 
-        // Example: Reading Recent Activities from Firestore
         async function fetchRecentActivities() {
             try {
-                // DATABASE INTEGRATION POINT: Query a collection, order, and limit
-                const activitiesSnapshot = await db.collection("activities")
-                                                    .orderBy("timestamp", "desc") // Assuming a timestamp field
-                                                    .limit(5) // Get latest 5
-                                                    .get();
-
+                if (typeof window.db === 'undefined') {
+                    console.error('Firestore (db) is not available. Ensure firebase_init.js is loaded correctly.');
+                    return;
+                }
                 const tbody = document.querySelector('#recentActivityTable tbody');
-                tbody.innerHTML = ''; // Clear existing rows
+                if (!tbody) return;
+
+                const activitiesSnapshot = await window.db.collection("activities")
+                    .orderBy("timestamp", "desc")
+                    .limit(5)
+                    .get();
+
+                tbody.innerHTML = '';
+
+                if (activitiesSnapshot.empty) {
+                    tbody.innerHTML = '<tr><td colspan="4" class="px-6 py-4 text-center text-gray-500">لا توجد أنشطة حديثة.</td></tr>';
+                    return;
+                }
 
                 activitiesSnapshot.forEach(doc => {
                     const activity = doc.data();
                     const statusClass = activity.status === 'مكتمل' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800';
-                    // Check if timestamp is a Firestore Timestamp before calling toDate()
-                    const date = activity.timestamp && typeof activity.timestamp.toDate === 'function' 
-                                 ? new Date(activity.timestamp.toDate()).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' })
-                                 : 'Invalid Date'; 
+                    const date = activity.timestamp && typeof activity.timestamp.toDate === 'function'
+                                         ? new Date(activity.timestamp.toDate()).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' })
+                                         : 'Invalid Date';
 
                     const row = `
                         <tr>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${activity.event}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${activity.user}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${activity.event || 'N/A'}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${activity.user || 'N/A'}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-english">${date}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                                 <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">
-                                    ${activity.status}
+                                    ${activity.status || 'N/A'}
                                 </span>
                             </td>
                         </tr>
@@ -128,63 +373,149 @@
                 console.error('Error fetching recent activities:', error);
             }
         }
-        fetchRecentActivities(); // Call on page load
 
-        // Example: Real-time listener (e.g., for user online/offline status, or live updates to a single metric)
-        // This is a powerful feature of Firestore.
-        // db.collection("live_metrics").doc("activeUsers").onSnapshot((doc) => {
-        //     if (doc.exists) {
-        //         const data = doc.data();
-        //         document.getElementById('activeUsersCount').textContent = data.count.toLocaleString('ar-EG');
-        //     } else {
-        //         console.log("Active users document does not exist!");
-        //     }
-        // });
-
-        // --- AUTHENTICATION EXAMPLE ---
-        // You'll need to set up authentication in the Firebase console (e.g., Email/Password)
-        // async function loginUser(email, password) {
-        //     try {
-        //         await auth.signInWithEmailAndPassword(email, password);
-        //         console.log("User logged in!");
-        //         // Redirect to dashboard or update UI
-        //     } catch (error) {
-        //         console.error("Login failed:", error.message);
-        //         // Show error to user
-        //     }
-        // }
-
-        // To protect your dashboard, you'd check auth state on page load:
-        // auth.onAuthStateChanged((user) => {
-        //     if (user) {
-        //         console.log("User is logged in:", user.uid);
-        //         // User is signed in, display dashboard content
-        //         document.body.classList.add('authenticated');
-        //         // You might want to call fetchTotalUsers() and fetchRecentActivities() here
-        //         // to ensure data is loaded only after authentication is confirmed.
-        //     } else {
-        //         console.log("No user is logged in.");
-        //         // No user is signed in, redirect to login page (e.g., window.location.href = 'login.html';)
-        //         document.body.classList.remove('authenticated');
-        //     }
-        // });
-
-        // ... Your existing Weglot script ...
-        const weglotApiKey = 'YOUR_WEGLOT_API_KEY'; 
-        if (weglotApiKey === 'YOUR_WEGLOT_API_KEY' || !weglotApiKey) {
-            console.error("Weglot API Key is not set. Please replace 'YOUR_WEGLOT_API_KEY' with your actual key from your Weglot dashboard.");
-        } else {
-            // Check if Weglot is defined before initializing (important for script order)
-            if (typeof Weglot !== 'undefined') {
-                Weglot.initialize({
-                    api_key: weglotApiKey,
-                    original_language: 'ar',
-                    destination_languages: ['en'],
-                });
-            } else {
-                console.error("Weglot script not loaded. Please ensure https://cdn.weglot.com/weglot.min.js is included BEFORE this script block.");
+        // Logout function
+        async function logout() {
+            try {
+                if (typeof window.auth === 'undefined') {
+                    console.error('Firebase Auth (auth) is not available.');
+                    alert('خطأ: خدمة المصادقة غير متاحة.');
+                    return;
+                }
+                await window.auth.signOut();
+                console.log('User logged out.');
+                window.location.href = 'login.html';
+            } catch (error) {
+                console.error('Error during logout:', error.message);
+                alert('فشل تسجيل الخروج. يرجى المحاولة مرة أخرى.');
             }
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const logoutButton = document.getElementById('logoutButton');
+            if (logoutButton) {
+                logoutButton.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    logout();
+                });
+            }
+
+            // Sidebar navigation links
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = e.currentTarget.dataset.page;
+                    loadContent(page);
+                    setActiveLink(page);
+                    // Close dropdown if open
+                    const userDropdownMenu = document.getElementById('userDropdownMenu');
+                    if (userDropdownMenu && !userDropdownMenu.classList.contains('hidden')) {
+                        userDropdownMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            // User dropdown toggle
+            const userDropdownTrigger = document.getElementById('userDropdownTrigger');
+            const userDropdownMenu = document.getElementById('userDropdownMenu');
+
+            if (userDropdownTrigger && userDropdownMenu) {
+                userDropdownTrigger.addEventListener('click', (event) => {
+                    event.stopPropagation(); // Prevent this click from bubbling up to document immediately
+                    userDropdownMenu.classList.toggle('hidden');
+                });
+
+                // Handle clicks within the dropdown menu
+                userDropdownMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault(); // Prevent default link behavior
+                        e.stopPropagation(); // Crucial: Stop propagation so the document click listener doesn't immediately re-show/toggle.
+
+                        const page = e.currentTarget.dataset.page;
+                        if (page) {
+                            loadContent(page);
+                            // Decide if you want to highlight sidebar link for dropdown items.
+                            // setActiveLink(page); 
+                        }
+                        // Handle logout specifically from dropdown
+                        if (e.currentTarget.id === 'dropdownLogoutButton') {
+                            logout();
+                        }
+                        userDropdownMenu.classList.add('hidden'); // Close dropdown after click
+                    });
+                });
+
+                // Close dropdown if clicked outside
+                // This listener must be at the document level to catch clicks anywhere on the page
+                document.addEventListener('click', (event) => {
+                    // Check if the clicked target is NOT the trigger AND NOT inside the dropdown menu
+                    if (!userDropdownTrigger.contains(event.target) && !userDropdownMenu.contains(event.target)) {
+                        userDropdownMenu.classList.add('hidden');
+                    }
+                });
+            }
+
+
+            if (typeof window.auth !== 'undefined') {
+                window.auth.onAuthStateChanged(async (user) => {
+                    const userNameDisplay = document.getElementById('userNameDisplay');
+                    const userAvatar = document.getElementById('userAvatar');
+
+                    if (user) {
+                        document.body.classList.add('authenticated');
+
+                        let displayName = user.email || 'المدير';
+                        let photoURL = user.photoURL || 'https://via.placeholder.com/40/0F3D3E/FFFFFF?text=U';
+
+                        if (typeof window.db !== 'undefined') {
+                            try {
+                                const userDoc = await window.db.collection('users').doc(user.uid).get();
+                                if (userDoc.exists) {
+                                    const userData = userDoc.data();
+                                    displayName = userData.fullName || user.email || 'المدير';
+                                    photoURL = userData.profileImageUrl || user.photoURL || photoURL;
+                                }
+                            } catch (error) {
+                                console.error('Error fetching user document:', error);
+                            }
+                        }
+
+                        if (userNameDisplay) {
+                            userNameDisplay.textContent = `مرحباً، ${displayName}`;
+                        }
+                        if (userAvatar) {
+                            userAvatar.src = photoURL;
+                        }
+
+                        loadContent('dashboard');
+                        setActiveLink('dashboard');
+
+                    } else {
+                        document.body.classList.remove('authenticated');
+                        window.location.href = 'login.html';
+                    }
+                });
+            } else {
+                console.error('Firebase Auth (auth) is not available on page load. Ensure firebase_init.js is loaded correctly.');
+                alert('خطأ: لم يتم تهيئة المصادقة. يرجى التحقق من الملفات.');
+                window.location.href = 'login.html';
+            }
+
+            const weglotApiKey = 'YOUR_WEGLOT_API_KEY';
+            if (weglotApiKey === 'YOUR_WEGLOT_API_KEY' || !weglotApiKey) {
+                console.warn("Weglot API Key is not set. Please replace 'YOUR_WEGLOT_API_KEY' with your actual key from your Weglot dashboard.");
+            } else {
+                if (typeof Weglot !== 'undefined') {
+                    Weglot.initialize({
+                        api_key: weglotApiKey,
+                        original_language: 'ar',
+                        destination_languages: ['en'],
+                    });
+                } else {
+                    console.error("Weglot script not loaded. Please ensure https://cdn.weglot.com/weglot.min.js is included BEFORE this script block.");
+                }
+            }
+        });
     </script>
 </body>
 </html>

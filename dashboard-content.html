@@ -1,0 +1,32 @@
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white rounded-lg shadow-md p-6 border border-card-border">
+        <h3 class="text-lg font-semibold text-gray-700 mb-2">إجمالي المستخدمين</h3>
+        <p id="totalUsers" class="text-4xl font-bold text-primary-dark">...</p>
+    </div>
+    <div class="bg-white rounded-lg shadow-md p-6 border border-card-border">
+        <h3 class="text-lg font-semibold text-gray-700 mb-2">المعاملات اليومية</h3>
+        <p id="dailyTransactions" class="text-4xl font-bold text-primary-dark">N/A</p>
+    </div>
+    <div class="bg-white rounded-lg shadow-md p-6 border border-card-border">
+        <h3 class="text-lg font-semibold text-gray-700 mb-2">الإيرادات الشهرية</h3>
+        <p id="monthlyRevenue" class="text-4xl font-bold text-primary-dark">N/A</p>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow-md p-6 border border-card-border">
+    <h3 class="text-lg font-semibold text-gray-700 mb-4">الأنشطة الأخيرة</h3>
+    <div class="overflow-x-auto custom-scrollbar">
+        <table id="recentActivityTable" class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحدث</th>
+                    <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المستخدم</th>
+                    <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الوقت</th>
+                    <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحالة</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                </tbody>
+        </table>
+    </div>
+</div>

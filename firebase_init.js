@@ -1,3 +1,5 @@
+
+
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyBLqzuMRR5aNQWCWGc-wxaDEVbYXfbOLL0",
@@ -9,19 +11,31 @@ const firebaseConfig = {
   measurementId: "G-D2ZCR5MDFE"
 };
 
+// firebase_init.js
 
-// Initialize Firebase
+// Initialize Firebase App using the compat library's global 'firebase' object
 const app = firebase.initializeApp(firebaseConfig);
 
-// Get service instances
+// Get service instances using the namespaced syntax from the compat libraries
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-// You can optionally set persistence here if needed, for example:
-// auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
-//     .then(() => {
-//         console.log("Firebase persistence set to LOCAL.");
-//     })
-//     .catch((error) => {
-//         console.error("Error setting persistence:", error);
-//     });
+// Make auth, db, and FieldValue (for timestamps) globally accessible
+// This is crucial for other scripts in your HTML to use them
+window.auth = auth;
+window.db = db;
+window.FieldValue = firebase.firestore.FieldValue; // Make FieldValue accessible globally
+
+console.log("Firebase initialized successfully from firebase_init.js!");
+
+// Optional: Set persistence (if needed, uncomment and use)
+// This must also use the namespaced syntax
+/*
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+    .then(() => {
+        console.log("Firebase persistence set to LOCAL.");
+    })
+    .catch((error) => {
+        console.error("Error setting persistence:", error);
+    });
+*/

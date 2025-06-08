@@ -1,0 +1,45 @@
+<div class="bg-white p-4 rounded-lg shadow-md mb-6 border border-card-border">
+    <h1 class="text-2xl font-bold text-text-dark">صفحة الإعدادات</h1>
+    <p class="text-gray-600 mt-2">تكوين إعدادات التطبيق وتفضيلات المستخدم.</p>
+</div>
+
+<div class="bg-white rounded-lg shadow-md p-6 border border-card-border">
+    <h3 class="text-lg font-semibold text-gray-700 mb-4">إعدادات عامة</h3>
+    <form class="space-y-4">
+        <div>
+            <label for="appName" class="block text-sm font-medium text-gray-700 mb-1">اسم التطبيق:</label>
+            <input type="text" id="appName" name="appName" value="دفاتر" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-primary-medium focus:border-primary-medium">
+        </div>
+        <div>
+            <label for="language" class="block text-sm font-medium text-gray-700 mb-1">اللغة الافتراضية:</label>
+            <select id="language" name="language" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-primary-medium focus:border-primary-medium">
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+        <div class="flex items-center">
+            <input id="darkMode" name="darkMode" type="checkbox" class="h-4 w-4 text-primary-medium border-gray-300 rounded focus:ring-primary-medium">
+            <label for="darkMode" class="ml-2 block text-sm text-gray-900">وضع الظلام</label>
+        </div>
+        <button type="submit" class="px-4 py-2 bg-primary-dark text-text-light rounded-md hover:bg-primary-medium-hover transition-colors">حفظ التغييرات</button>
+    </form>
+</div>
+
+<div class="bg-white rounded-lg shadow-md p-6 border border-card-border mt-6">
+    <h3 class="text-lg font-semibold text-gray-700 mb-4">إعدادات الأمان</h3>
+    <form class="space-y-4">
+        <div>
+            <label for="currentPassword" class="block text-sm font-medium text-gray-700 mb-1">كلمة المرور الحالية:</label>
+            <input type="password" id="currentPassword" name="currentPassword" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-primary-medium focus:border-primary-medium">
+        </div>
+        <div>
+            <label for="newPassword" class="block text-sm font-medium text-gray-700 mb-1">كلمة المرور الجديدة:</label>
+            <input type="password" id="newPassword" name="newPassword" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-primary-medium focus:border-primary-medium">
+        </div>
+        <div>
+            <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-1">تأكيد كلمة المرور الجديدة:</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-primary-medium focus:border-primary-medium">
+        </div>
+        <button type="submit" class="px-4 py-2 bg-red-600 text-text-light rounded-md hover:bg-red-700 transition-colors">تغيير كلمة المرور</button>
+    </form>
+</div>
