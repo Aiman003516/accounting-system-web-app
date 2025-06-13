@@ -1,4 +1,4 @@
-<div class="bg-white p-4 rounded-lg shadow-md mb-6 border border-card-border">
+<!-- <div class="bg-white p-4 rounded-lg shadow-md mb-6 border border-card-border">
     <h1 class="text-2xl font-bold text-text-dark">إعدادات الحساب</h1>
     <p class="text-gray-600 mt-2">إدارة معلومات حسابك وتفضيلاتك.</p>
 </div>
@@ -18,13 +18,13 @@
             </div>
             <div class="mr-4 flex-grow">
                 <label for="fullName" class="block text-sm font-medium text-gray-700">الاسم الكامل</label>
-                <input type="text" id="fullName" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-primary-medium focus:border-primary-medium" value="اسم المستخدم">
+                <input type="text" id="fullName" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-primary-medium focus:border-primary-medium" value="">
             </div>
         </div>
 
         <div class="mb-4">
             <label for="email" class="block text-sm font-medium text-gray-700">البريد الإلكتروني</label>
-            <input type="email" id="email" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 bg-gray-100 cursor-not-allowed" value="user@example.com" disabled>
+            <input type="email" id="email" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 bg-gray-100 cursor-not-allowed" value="" disabled>
             <p class="mt-1 text-sm text-gray-500">لا يمكن تغيير البريد الإلكتروني.</p>
         </div>
 
@@ -47,4 +47,419 @@
             حفظ التغييرات
         </button>
     </form>
-</div>
+</div> -->
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+    
+    <script src="firebase_init.js"></script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #F3F4F6; /* Light gray background */
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 sm:p-6 md:p-8">
+
+    <div id="accountSettingsPanel" class="w-full max-w-4xl">
+        
+        <div class="bg-white rounded-lg shadow-md border border-gray-200">
+            <div class="p-4 sm:p-6 border-b border-gray-200">
+            <h1>
+            <p class="text-gray-500 mt-1">إدارة معلومات حسابك وتفضيلاتك.</p>
+            </h1>
+            </div>
+            
+            <div class="p-4 sm:p-6">
+                <form id="profileSettingsForm" novalidate>
+                    <div class="flex flex-col-reverse sm:flex-row items-start gap-6">
+                        
+                        <div class="flex-grow w-full space-y-5">
+                            <div>
+                                <label for="fullName" class="block text-sm font-medium text-gray-700">الاسم الكامل</label>
+                                <input type="text" id="fullName" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700">البريد الإلكتروني</label>
+                                <input type="email" id="email" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 bg-gray-100 cursor-not-allowed" disabled>
+                                <p class="mt-1 text-sm text-gray-500">لا يمكن تغيير البريد الإلكتروني.</p>
+                            </div>
+
+                            <hr/>
+
+                            <div>
+                                <label for="currentPassword" class="block text-sm font-medium text-gray-700">كلمة المرور الحالية</label>
+                                <input type="password" id="currentPassword" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-indigo-500 focus:border-indigo-500" autocomplete="current-password" placeholder="اترك الحقول فارغة لعدم التغيير">
+                            </div>
+
+                            <div>
+                                <label for="newPassword" class="block text-sm font-medium text-gray-700">كلمة المرور الجديدة</label>
+                                <input type="password" id="newPassword" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-indigo-500 focus:border-indigo-500" autocomplete="new-password">
+                            </div>
+
+                            <div>
+                                <label for="confirmNewPassword" class="block text-sm font-medium text-gray-700">تأكيد كلمة المرور الجديدة</label>
+                                <input type="password" id="confirmNewPassword" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-indigo-500 focus:border-indigo-500" autocomplete="new-password">
+                            </div>
+                        </div>
+
+                        <div class="flex-shrink-0 w-full sm:w-auto flex flex-col items-center mx-auto">
+                            <div class="relative w-28 h-28">
+                                <img id="profileImagePreview" src="images/generic user icon.jpg" alt="Profile Picture" class="w-full h-full rounded-full object-cover border-2 border-gray-200">
+                                <label for="profilePictureInput" class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 text-white rounded-full cursor-pointer opacity-0 hover:opacity-100 transition-opacity duration-200">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                </label>
+                                <input type="file" id="profilePictureInput" accept="image/*" class="hidden">
+                            </div>
+                            <span class="text-sm text-gray-500 mt-2">صورة الملف الشخصي</span>
+                        </div>
+                    </div>
+
+                   <div class="mt-8 pt-5 border-t border-gray-200 text-left">
+                        <button id="saveButton" type="submit" class="inline-flex justify-center py-2 px-6 border border-transparent shadow-sm text-sm font-medium rounded-md text-white 
+                                        bg-primary-medium hover:bg-primary-medium-hover focus:outline-none focus:ring-2 focus:ring-primary-medium focus:ring-offset-2 disabled:bg-primary-light">
+                            حفظ التغييرات
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <script type="module">
+        // --- DOM Elements ---
+        const form = document.getElementById('profileSettingsForm');
+        const fullNameInput = document.getElementById('fullName');
+        const emailInput = document.getElementById('email');
+        const profileImagePreview = document.getElementById('profileImagePreview');
+        const profilePictureInput = document.getElementById('profilePictureInput');
+        const saveButton = document.getElementById('saveButton');
+
+        let currentUser = null;
+
+        /**
+         * Displays a temporary notification message on the screen.
+         * @param {string} message - The message to display.
+         * @param {string} type - 'success' (green) or 'error' (red).
+         */
+        function displayMessage(message, type = 'success') {
+            const PADDING_FROM_TOP = '80px'; // To not appear under the header
+            const toast = document.createElement('div');
+            toast.textContent = message;
+            toast.className = `fixed p-4 rounded-md text-white shadow-lg transition-transform duration-300`;
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.top = `-${PADDING_FROM_TOP}`;
+            toast.style.zIndex = '1000';
+            toast.style.backgroundColor = type === 'success' ? '#28a745' : '#dc3545';
+            
+            document.body.appendChild(toast);
+
+            // Animate in
+            setTimeout(() => {
+                toast.style.top = PADDING_FROM_TOP;
+            }, 100);
+
+            // Animate out and remove
+            setTimeout(() => {
+                toast.style.top = `-${PADDING_FROM_TOP}`;
+                setTimeout(() => toast.remove(), 500);
+            }, 4000);
+        }
+
+        /**
+         * Loads user profile data from Firestore and Auth into the form.
+         * @param {firebase.User} user - The authenticated user object.
+         */
+        async function loadUserProfile(user) {
+            // Always set email from Firebase Auth, as it's the primary source and cannot be changed here.
+            emailInput.value = user.email || 'لا يوجد بريد إلكتروني';
+
+            // Define the fallback image path
+            const genericUserIconPath = 'images/generic user icon.jpg';
+
+            // Ensure window.db and window.storage are available from firebase_init.js
+            if (typeof window.db === 'undefined' || typeof window.storage === 'undefined') {
+                console.error('Firebase Firestore or Storage is not available. Please check firebase_init.js.');
+                displayMessage("خطأ: خدمات Firebase غير مهيأة بشكل صحيح.", "error");
+                fullNameInput.value = user.displayName || ''; // Fallback to Auth display name
+                // MODIFIED LINE: Fallback to generic local icon
+                profileImagePreview.src = user.photoURL || genericUserIconPath; 
+                return;
+            }
+
+
+            const userDocRef = window.db.collection('users').doc(user.uid);
+            try {
+                const doc = await userDocRef.get(); // Attempt to fetch user document from Firestore
+                
+                let fetchedFullName = '';
+                let fetchedProfilePictureUrl = '';
+
+                if (doc.exists) {
+                    const userData = doc.data();
+                    console.log("Firestore user data:", userData); // Log for debugging
+                    fetchedFullName = userData.fullName || ''; // Get fullName from Firestore
+                    fetchedProfilePictureUrl = userData.profilePictureUrl || ''; // Get profilePictureUrl from Firestore
+                } else {
+                    console.log("No user document found in Firestore. Using Firebase Auth profile data as fallback.");
+                }
+
+                // Fallback to Firebase Auth user object properties or generic local icon if Firestore data is missing
+                fullNameInput.value = fetchedFullName || user.displayName || '';
+                // MODIFIED LINE: Prioritize fetched URL, then Auth URL, then generic local icon
+                profileImagePreview.src = fetchedProfilePictureUrl || user.photoURL || genericUserIconPath;
+
+            } catch (error) {
+                console.error("Error loading user profile from Firestore:", error);
+                // If there's an error fetching from Firestore (e.g., permission denied),
+                // still try to load from Auth user object or generic local icon.
+                fullNameInput.value = user.displayName || '';
+                // MODIFIED LINE: Prioritize Auth URL, then generic local icon
+                profileImagePreview.src = user.photoURL || genericUserIconPath;
+                displayMessage("فشل في تحميل الملف الشخصي بالكامل، تم عرض البيانات الأساسية.", "error");
+            }
+        }
+
+        /**
+         * Handles the profile update logic on form submission.
+         * @param {Event} e - The form submission event.
+         */
+        async function handleProfileUpdate(e) {
+            e.preventDefault();
+            if (!currentUser) {
+                displayMessage("لا يوجد مستخدم مسجل الدخول.", "error");
+                return;
+            }
+            saveButton.disabled = true;
+            saveButton.textContent = 'جاري الحفظ...';
+
+            try {
+                // --- Update Name and Profile Picture ---
+                await updateNameAndPicture();
+
+                // --- Update Password ---
+                await updatePassword();
+
+                displayMessage("تم حفظ التغييرات بنجاح!", "success");
+
+            } catch (error) {
+                console.error("Profile update failed:", error);
+                displayMessage(error.message, "error");
+            } finally {
+                saveButton.disabled = false;
+                saveButton.textContent = 'حفظ التغييرات';
+            }
+        }
+
+        /**
+         * Updates the user's full name and profile picture.
+         */
+        async function updateNameAndPicture() {
+            // Ensure window.db and window.storage are available
+            if (typeof window.db === 'undefined' || typeof window.storage === 'undefined') {
+                throw new Error('Firebase Firestore or Storage is not available. Check firebase_init.js.');
+            }
+
+            const userDocRef = window.db.collection('users').doc(currentUser.uid);
+            const updates = {};
+            
+            // Fetch current Firestore data to avoid unnecessary updates and to get the correct initial state
+            const currentDoc = await userDocRef.get();
+            const currentData = currentDoc.exists ? currentDoc.data() : {};
+
+            // 1. Check for name change
+            const newFullName = fullNameInput.value.trim();
+            if (newFullName !== currentData.fullName && newFullName !== '') {
+                updates.fullName = newFullName;
+                // Also update Auth profile displayName
+                await currentUser.updateProfile({ displayName: newFullName });
+                console.log("Firebase Auth display name updated.");
+            }
+
+            // 2. Check for new profile picture
+            const file = profilePictureInput.files[0];
+            if (file) {
+                // Client-side validation before upload
+                if (!file.type.startsWith('image/')) {
+                    throw new Error("الرجاء تحديد ملف صورة.");
+                }
+                if (file.size > 5 * 1024 * 1024) { // 5MB limit
+                    throw new Error("حجم الصورة كبير جداً (الحد الأقصى 5 ميغابايت).");
+                }
+
+                const filePath = `profile_pictures/${currentUser.uid}/${file.name}`;
+                const fileRef = window.storage.ref(filePath);
+                
+                displayMessage("جاري تحميل الصورة...", "success");
+
+                await fileRef.put(file);
+                const newProfilePictureUrl = await fileRef.getDownloadURL();
+                updates.profilePictureUrl = newProfilePictureUrl;
+                
+                // Also update the auth profile photoURL
+                await currentUser.updateProfile({ photoURL: newProfilePictureUrl });
+                displayMessage("تم تحميل الصورة بنجاح!", "success");
+            }
+
+            // 3. Perform batch update if there are changes
+            if (Object.keys(updates).length > 0) {
+                await userDocRef.set(updates, { merge: true });
+                console.log("Name and/or picture updated in Firestore.");
+            }
+        }
+
+        /**
+         * Updates the user's password if new password fields are filled out.
+         */
+        async function updatePassword() {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+
+            if (!newPassword && !currentPassword) {
+                return; // No password change requested
+            }
+
+            if (newPassword.length < 6) {
+                throw new Error("يجب أن تتكون كلمة المرور الجديدة من 6 أحرف على الأقل.");
+            }
+            if (newPassword !== confirmNewPassword) {
+                throw new Error("كلمات المرور الجديدة غير متطابقة.");
+            }
+            if (!currentPassword) {
+                throw new Error("الرجاء إدخال كلمة المرور الحالية لتغييرها.");
+            }
+
+            // Re-authenticate for security
+            // Ensure window.auth is available
+            if (typeof window.auth === 'undefined') {
+                throw new Error('Firebase Auth is not available. Check firebase_init.js.');
+            }
+            const credential = window.auth.EmailAuthProvider.credential(currentUser.email, currentPassword);
+            
+            try {
+                await currentUser.reauthenticateWithCredential(credential);
+                await currentUser.updatePassword(newPassword);
+                console.log("Password updated successfully.");
+                // Clear password fields after success
+                document.getElementById('currentPassword').value = '';
+                document.getElementById('newPassword').value = '';
+                document.getElementById('confirmNewPassword').value = '';
+                // The profile page will re-load data automatically on state change if needed,
+                // but clearing fields is specific to this form.
+
+            } catch (error) {
+                console.error("Password update error:", error.code, error.message);
+                if (error.code === 'auth/wrong-password') {
+                    throw new Error("كلمة المرور الحالية غير صحيحة.");
+                } else if (error.code === 'auth/invalid-credential') {
+                    throw new Error("بيانات الاعتماد غير صالحة. قد تكون كلمة المرور الحالية خاطئة.");
+                } else if (error.code === 'auth/user-mismatch') {
+                    throw new Error("خطأ في المصادقة: المستخدم غير متطابق.");
+                } else if (error.code === 'auth/requires-recent-login') {
+                     throw new Error("الرجاء إعادة تسجيل الدخول لتغيير كلمة المرور.");
+                }
+                throw new Error("فشل تحديث كلمة المرور: " + (error.message || "خطأ غير معروف."));
+            }
+        }
+        
+
+        // --- Event Listeners ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial check for Firebase services
+            if (typeof firebase === 'undefined' || typeof window.auth === 'undefined' || typeof window.db === 'undefined' || typeof window.storage === 'undefined') {
+                displayMessage("خطأ: لم يتم تهيئة Firebase بشكل كامل. تأكد من 'firebase_init.js' ووثائق Firebase.", "error");
+                return;
+            }
+
+            window.auth.onAuthStateChanged(user => { // Use window.auth
+                if (user) {
+                    currentUser = user;
+                    loadUserProfile(user);
+                } else {
+                    // No user is signed in. Redirect to login page.
+                    console.log("No user signed in. Redirecting to login...");
+                    window.location.href = '/login.html'; // CHANGE TO YOUR LOGIN PAGE
+                }
+            });
+
+            // Listener for image preview
+            profilePictureInput.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                const genericUserIconPath = 'images/generic user icon.jpg'; // Define fallback here too
+                if (file) {
+                    // Client-side validation before previewing
+                    if (!file.type.startsWith('image/')) {
+                        displayMessage("الرجاء تحديد ملف صورة.", "error");
+                        profilePictureInput.value = ''; // Clear the input
+                        // MODIFIED LINE: Reset to current photoURL or generic icon
+                        profileImagePreview.src = currentUser?.photoURL || genericUserIconPath; 
+                        return;
+                    }
+                    if (file.size > 5 * 1024 * 1024) { // 5MB limit
+                        displayMessage("حجم الصورة كبير جداً (الحد الأقصى 5 ميغابايت).", "error");
+                        profilePictureInput.value = ''; // Clear the input
+                        // MODIFIED LINE: Reset to current photoURL or generic icon
+                        profileImagePreview.src = currentUser?.photoURL || genericUserIconPath; 
+                        return;
+                    }
+                    profileImagePreview.src = URL.createObjectURL(file);
+                } else {
+                    // MODIFIED: If no file is selected (e.g., user cancels file picker), revert to current or default.
+                    profileImagePreview.src = currentUser?.photoURL || genericUserIconPath;
+                }
+            });
+
+            // Listener for form submission
+            form.addEventListener('submit', handleProfileUpdate);
+        });
+
+    </script>
+</body>
+</html>
+
+
+<!-- 
+
+هذا ياقلبي حق التخزين لاجل الصور
+
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Allow authenticated users to upload to their own 'profile_pictures' folder
+    // Only allow image files and limit size
+    match /profile_pictures/{userId}/{fileName} {
+      allow write: if request.auth != null
+                   && request.auth.uid == userId
+                   && request.resource.size < 5 * 1024 * 1024 // e.g., 5MB limit
+                   && request.resource.contentType.matches('image/.*');
+
+      // Allow authenticated users to read their own profile pictures
+      allow read: if request.auth != null
+                  && request.auth.uid == userId;
+    }
+
+    // You might also need a rule for general public read access if you display
+    // profile pictures to unauthenticated users, but be careful with this.
+    // If profile pictures are only visible to logged-in users, the above 'read' rule is sufficient.
+  }
+} -->

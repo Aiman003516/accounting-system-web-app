@@ -3,15 +3,26 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "npx @tailwindcss/cli -i ./input.css -o ./output.css --watch"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
-  "dependencies": {
-    "firebase": "^11.9.0"
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aiman003516/accounting-system-web-app.git"
   },
-  "devDependencies": {},
-  "type": "commonjs"
+  "bugs": {
+    "url": "https://github.com/Aiman003516/accounting-system-web-app/issues"
+  },
+  "homepage": "https://github.com/Aiman003516/accounting-system-web-app#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.10"
+  },
+  "dependencies": {
+    "tailwindcss": "^4.1.10"
+  }
 }

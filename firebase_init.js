@@ -39,3 +39,21 @@ auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
         console.error("Error setting persistence:", error);
     });
 */
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+} else {
+    firebase.app(); // if already initialized, use that app
+}
+
+// Initialize Firebase App
+// This uses the global 'firebase' object provided by firebase-app-compat.js
+
+// Get service instances using the global 'firebase' object
+window.auth = firebase.auth();
+window.db = firebase.firestore();
+window.FieldValue = firebase.firestore.FieldValue; // FieldValue is accessed via firestore object
+
+// The 'window.firebase' object itself is already created by firebase-app-compat.js.
+// We just need to ensure the EmailAuthProvider is accessible via it if the script relies on `firebase.auth.EmailAuthProvider`.
+// The `firebase-auth-compat.js` typically handles this.
+// I will remove the manual `window.firebase` construction as it's redundant and conflicting.

@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>التسجيل</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./output.css">
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     
@@ -13,7 +14,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
     
     <script src="firebase_init.js"></script>
-
+<!-- 
     <script>
         tailwind.config = {
             theme: {
@@ -36,7 +37,7 @@
                 }
             }
         }
-    </script>
+    </script> -->
     <style>
         body {
             font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
@@ -110,7 +111,7 @@
                 <span class="text-text-dark text-xs sm:text-sm mr-1 ml-1">و</span>
                 <a href="#" class="text-primary-medium hover:underline text-xs sm:text-sm">سياسة الخصوصية</a>
             </div>
-            <button type="submit" class="w-full bg-primary-medium text-text-light font-bold py-2.5 sm:py-3 px-4 rounded-md hover:bg-primary-medium-hover transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary-medium focus:ring-offset-2 text-base sm:text-lg">
+            <button type="submit" class="w-full bg-primary-medium text-text-light font-bold cursor-pointer py-2.5 sm:py-3 px-4 rounded-md hover:bg-primary-medium-hover transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary-medium focus:ring-offset-2 text-base sm:text-lg">
                 إنشاء حساب
             </button>
         </form>
@@ -120,10 +121,10 @@
         </div>
 
         <div class="flex flex-col sm:flex-row justify-center space-y-2 sm:space-y-0 sm:space-x-2">
-            <button class="flex items-center justify-center w-full sm:w-1/2 social-button py-2.5 px-4 rounded-md border text-base font-medium hover:bg-gray-100 transition-colors duration-200">
+            <button class="flex items-center justify-center cursor-pointer w-full sm:w-1/2 social-button py-2.5 px-4 rounded-md border text-base font-medium hover:bg-gray-100 transition-colors duration-200">
                 <i class="fa-brands fa-github text-xl ml-3"></i> GitHub
             </button>
-            <button class="flex items-center justify-center w-full sm:w-1/2 social-button py-2.5 px-4 rounded-md border text-base font-medium hover:bg-gray-100 transition-colors duration-200">
+            <button class="flex items-center justify-center cursor-pointer w-full sm:w-1/2 social-button py-2.5 px-4 rounded-md border text-base font-medium hover:bg-gray-100 transition-colors duration-200">
                 <i class="fa-brands fa-twitter text-xl ml-3"></i> twitter
             </button>
         </div>
@@ -137,19 +138,31 @@
                 e.preventDefault();
 
                 // Ensure Firebase auth, db, and FieldValue are available
+                // This check is good, but the main issue would be if firebase_init.js itself failed.
                 if (typeof window.auth === 'undefined' || typeof window.db === 'undefined' || typeof window.FieldValue === 'undefined') {
                     console.error('Firebase Auth, Firestore, or FieldValue is not available. window.auth:', typeof window.auth, 'window.db:', typeof window.db, 'window.FieldValue:', typeof window.FieldValue);
                     alert('Firebase is not initialized. Please check firebase_init.js and console for details.');
                     return;
                 }
 
-                const fullName = signupForm.fullName.value;
-                const email = signupForm.email.value;
+                const fullName = signupForm.fullName.value.trim(); // Trim whitespace
+                const email = signupForm.email.value.trim();     // Trim whitespace
                 const password = signupForm.password.value;
                 const confirmPassword = signupForm.confirmPassword.value;
                 const agreeTerms = signupForm.agreeTerms.checked;
 
                 console.log('Form values:', { fullName, email, password, confirmPassword, agreeTerms });
+
+                // Basic validation
+                if (!fullName || !email || !password || !confirmPassword) {
+                    alert('الرجاء تعبئة جميع الحقول المطلوبة.');
+                    return;
+                }
+
+                if (password.length < 6) {
+                    alert('كلمة المرور يجب أن تكون 6 أحرف على الأقل.');
+                    return;
+                }
 
                 if (password !== confirmPassword) {
                     alert('كلمة المرور وتأكيد كلمة المرور غير متطابقين.');
@@ -163,22 +176,29 @@
 
                 try {
                     console.log('Attempting to create user with email:', email);
-                    const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                    const userCredential = await window.auth.createUserWithEmailAndPassword(email, password);
                     const user = userCredential.user;
                     console.log('User registered successfully. User UID:', user.uid);
 
+                    // Optional: Update user's display name immediately after creation (Auth profile)
+                    // This is good practice if you want the displayName readily available in Auth
+                    await user.updateProfile({ displayName: fullName });
+                    console.log('User Auth profile updated with displayName.');
+
                     console.log('Attempting to save user data to Firestore for UID:', user.uid);
-                    await db.collection('users').doc(user.uid).set({
+                    await window.db.collection('users').doc(user.uid).set({
                         fullName: fullName,
                         email: email,
-                        createdAt: window.FieldValue.serverTimestamp() // CORRECT usage for global compat FieldValue
+                        createdAt: window.FieldValue.serverTimestamp(), // Correctly using global FieldValue
+                        // You can add an initial profile picture URL here if you have a default
+                        profilePictureUrl: user.photoURL || 'https://via.placeholder.com/112/cccccc/FFFFFF?text=User'
                     });
                     console.log('User data saved to Firestore successfully.');
 
                     alert('تم إنشاء حسابك بنجاح! سيتم توجيهك إلى لوحة التحكم.');
-                    window.location.href = 'dashboard.html'; // Redirect to dashboard
+                    window.location.href = 'dashboard.html'; // Redirect to dashboard or profile page
                 } catch (error) {
-                    console.error('Error during registration or Firestore save:', error); // Log the full error object
+                    console.error('Error during registration or Firestore save:', error); // Log the full error object for debugging
                     let errorMessage = 'فشل إنشاء الحساب. يرجى المحاولة مرة أخرى.';
                     if (error.code) { // Check if Firebase error code exists
                         if (error.code === 'auth/email-already-in-use') {
@@ -189,6 +209,8 @@
                             errorMessage = 'كلمة المرور ضعيفة جدًا. يجب أن تتكون من 6 أحرف على الأقل.';
                         } else if (error.code === 'permission-denied') { // Explicitly catch Firestore permission denied
                             errorMessage = 'خطأ في الأذونات: لا يمكن حفظ بيانات المستخدم. يرجى التحقق من قواعد الأمان الخاصة بـ Firestore.';
+                        } else if (error.code === 'unavailable' || error.code === 'internal') {
+                             errorMessage = 'خطأ في الاتصال بالخادم. يرجى التحقق من اتصالك بالإنترنت.';
                         }
                     }
                     alert(errorMessage);

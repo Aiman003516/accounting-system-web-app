@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تسجيل الدخول</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./output.css">
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     
@@ -14,7 +15,7 @@
     
     <script  src="firebase_init.js"></script>
 
-    <script>
+    <!-- <script>
         tailwind.config = {
             theme: {
                 extend: {
@@ -36,7 +37,7 @@
                 }
             }
         }
-    </script>
+    </script> -->
     <style>
         body {
             font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
@@ -102,7 +103,7 @@
                 </div>
                 <a href="#" class="text-primary-medium hover:underline text-xs sm:text-sm">هل نسيت كلمة المرور؟</a>
             </div>
-            <button type="submit" class="w-full bg-primary-medium text-text-light font-bold py-2.5 sm:py-3 px-4 rounded-md hover:bg-primary-medium-hover transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary-medium focus:ring-offset-2 text-base sm:text-lg">
+            <button type="submit" class="w-full bg-primary-medium text-text-light font-bold py-2.5 sm:py-3 px-4 rounded-md hover:bg-primary-medium-hover transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary-medium focus:ring-offset-2 text-base sm:text-lg cursor-pointer">
                 تسجيل الدخول
             </button>
         </form>
@@ -112,10 +113,10 @@
         </div>
 
         <div class="flex flex-col sm:flex-row justify-center space-y-2 sm:space-y-0 sm:space-x-2">
-            <button class="flex items-center justify-center w-full sm:w-1/2 social-button py-2.5 px-4 rounded-md border text-base font-medium hover:bg-gray-100 transition-colors duration-200">
+            <button class="flex items-center justify-center cursor-pointer w-full sm:w-1/2 social-button py-2.5 px-4 rounded-md border text-base font-medium hover:bg-gray-100 transition-colors duration-200">
                 <i class="fa-brands fa-github text-xl ml-3"></i> GitHub
             </button>
-            <button class="flex items-center justify-center w-full sm:w-1/2 social-button py-2.5 px-4 rounded-md border text-base font-medium hover:bg-gray-100 transition-colors duration-200">
+            <button class="flex items-center justify-center w-full cursor-pointer sm:w-1/2 social-button py-2.5 px-4 rounded-md border text-base font-medium hover:bg-gray-100 transition-colors duration-200">
                 <i class="fa-brands fa-twitter text-xl ml-3"></i> twitter
             </button>
         </div>

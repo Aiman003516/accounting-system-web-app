@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>لوحة التحكم - دفاتر</title>
+    <link rel="stylesheet" href="./output.css">
+
+
 
     <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
@@ -11,7 +14,7 @@
 
     <script src="firebase_init.js"></script>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -34,7 +37,7 @@
                 }
             }
         }
-    </script>
+    </script> -->
     <style>
         body {
             font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
@@ -203,7 +206,7 @@
                 <li class="mb-2">
                     <a href="#" data-page="users" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-primary-medium-hover transition-colors duration-200">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 ml-2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 015.25 0Z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 016.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 015.25 0Z" />
                         </svg>
                         المستخدمين
                     </a>
@@ -228,7 +231,7 @@
         <div class="bg-white p-4 rounded-lg shadow-md mb-6 flex justify-between items-center border border-card-border">
             <h1 id="pageTitle" class="text-2xl font-bold text-text-dark"></h1>
             <div class="flex items-center user-dropdown-trigger" id="userDropdownTrigger">
-                <img id="userAvatar" src="https://via.placeholder.com/40/0F3D3E/FFFFFF?text=U" alt="User Avatar" class="w-10 h-10 rounded-full object-cover ml-2">
+                <img id="userAvatar" src="images/generic user icon.jpg" alt="User Avatar" class="w-10 h-10 rounded-full object-cover ml-2">
                 <span id="userNameDisplay" class="text-gray-700">مرحباً، المدير</span>
                 <div id="userDropdownMenu" class="user-dropdown-menu hidden">
                     <a href="#" data-page="profile">الملف الشخصي</a>
@@ -264,8 +267,8 @@
                     'documents': 'صفحة المستندات',
                     'users': 'صفحة المستخدمين',
                     'settings': 'صفحة الإعدادات',
-                    'profile': 'الملف الشخصي', // Added for profile page
-                    'account-settings': 'إعدادات الحساب' // Added for account settings
+                    'profile': 'الملف الشخصي',
+                    'account-settings': 'إعدادات الحساب'
                 };
                 document.getElementById('pageTitle').textContent = pageTitles[pageName] || 'اللوحة الرئيسية';
 
@@ -275,9 +278,9 @@
                     fetchTotalUsers();
                     fetchRecentActivities();
                 }
-                // Add similar checks for other pages if they have specific JS logic
                 if (pageName === 'profile') {
-                    // You might want to populate profile data here if needed
+                    // Assuming you have a profile image preview element in your profile-content.html
+                    // and a function to load user data, update profileImagePreview.src there.
                     console.log('Profile page loaded. Implement data fetching if necessary.');
                 }
                 if (pageName === 'account-settings') {
@@ -352,8 +355,8 @@
                     const activity = doc.data();
                     const statusClass = activity.status === 'مكتمل' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800';
                     const date = activity.timestamp && typeof activity.timestamp.toDate === 'function'
-                                         ? new Date(activity.timestamp.toDate()).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' })
-                                         : 'Invalid Date';
+                                            ? new Date(activity.timestamp.toDate()).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' })
+                                            : 'Invalid Date';
 
                     const row = `
                         <tr>
@@ -465,7 +468,8 @@
                         document.body.classList.add('authenticated');
 
                         let displayName = user.email || 'المدير';
-                        let photoURL = user.photoURL || 'https://via.placeholder.com/40/0F3D3E/FFFFFF?text=U';
+                        // MODIFIED LINE: Fallback to local image if user.photoURL is not available
+                        let photoURL = user.photoURL || 'images/generic user icon.jpg';
 
                         if (typeof window.db !== 'undefined') {
                             try {
@@ -473,7 +477,8 @@
                                 if (userDoc.exists) {
                                     const userData = userDoc.data();
                                     displayName = userData.fullName || user.email || 'المدير';
-                                    photoURL = userData.profileImageUrl || user.photoURL || photoURL;
+                                    // MODIFIED LINE: Fallback to local image if profileImageUrl or user.photoURL is not available
+                                    photoURL = userData.profileImageUrl || user.photoURL || 'images/generic user icon.jpg';
                                 }
                             } catch (error) {
                                 console.error('Error fetching user document:', error);
@@ -516,6 +521,24 @@
                 }
             }
         });
+
+        // If you have a separate loadUserProfile function for profile editing:
+        // You would need to add a similar fallback there if it exists.
+        // For example:
+        /*
+        async function loadUserProfile() {
+            // ... (your existing code to fetch user data and profile image)
+            const profileImagePreview = document.getElementById('profileImagePreview'); // Assuming this ID exists in your profile-content.html
+            const user = window.auth.currentUser;
+
+            if (profileImagePreview && user) {
+                // Example of where you might set the profile image source
+                // Replace 'fetchedProfilePictureUrl' with your actual variable
+                profileImagePreview.src = fetchedProfilePictureUrl || user.photoURL || 'images/generic user icon.jpg';
+            }
+            // ...
+        }
+        */
     </script>
 </body>
 </html>

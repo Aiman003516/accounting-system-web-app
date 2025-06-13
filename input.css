@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* Define your custom colors here using Tailwind v4 @theme directive */
+
+@theme {
+  --color-primary-dark: #0F3D3E;
+  --color-primary-medium: #467373;
+  --color-primary-light: #D2E8E3;
+  --color-text-light: #FFFFFF;
+  --color-text-dark: #333333;
+  --color-primary-medium-hover: #3a6161;
+  --color-primary-light-hover: #b8d0cb;
+  --color-dashboard-bg: #F4F7F6;
+  --color-card-border: #E0E0E0;
+}
+

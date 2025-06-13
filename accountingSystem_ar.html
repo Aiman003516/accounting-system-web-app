@@ -4,29 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>منصة الإدارة المتكاملة</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'Arial', 'sans-serif'],
-                        arabic: ['Tajawal', 'Noto Sans Arabic', 'sans-serif'], // Using Tajawal for Arabic
-                    },
-                    colors: {
-                        'primary-dark': '#0F3D3E',   /* Dark Teal/Green */
-                        'primary-medium': '#467373', /* Medium Teal/Green */
-                        'primary-light': '#D2E8E3',  /* Light Teal/Cyan */
-                        'text-light': '#FFFFFF',
-                        'text-dark': '#333333',
-                        'primary-medium-hover': '#3a6161', // Slightly darker shade of primary-medium
-                        'primary-light-hover': '#b8d0cb',   // Slightly darker shade of primary-light
-                    },
-                }
-            }
-        }
-    </script>
-    <style>
+    <link rel="stylesheet" href="./output.css">
+        <style>
         /* Apply Tajawal font to the body for Arabic text by default */
         body {
             font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
@@ -71,7 +50,7 @@
                 </div>
             </nav>
 
-            <div class="auth-buttons-desktop hidden md:flex items-center md:space-x-2 md:space-x-reverse">
+            <div class="auth-buttons-desktop hidden md:flex items-center space-x-4">
                 <a href="login.html" class="px-4 py-2 rounded-md font-semibold bg-primary-medium text-text-light hover:bg-primary-medium-hover transition duration-300">تسجيل الدخول</a>
                 <a href="signup.html" class="px-4 py-2 rounded-md font-semibold bg-primary-light text-primary-dark hover:bg-primary-light-hover transition duration-300">التسجيل</a>
             </div>
