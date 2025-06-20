@@ -1,29 +1,23 @@
-<div class="flex justify-end mb-4 m-32">
-    <button id="createNewReportBtn" class="bg-primary-dark text-white px-4 py-2 rounded-lg hover:bg-primary-medium-hover transition-colors duration-200 m-4">
+<div class="relative flex-grow w-full md:max-w-xs lg:max-w-md">
+    <input type="text" id="reportSearchBar" placeholder=" بحث عن تقرير "
+           class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-medium focus:border-transparent transition duration-200 ease-in-out">
+</div>
+
+
+
+<div class="flex justify-end mb-2 mt-4"> 
+    <button id="createNewReportBtn" class="bg-primary-dark text-white px-4 py-2 rounded-lg hover:bg-primary-medium-hover transition-colors duration-200 m-2 cursor-pointer">
         إنشاء تقرير جديد
     </button>
-    <div class="relative ml-4">
-        <button id="exportReportsBtn" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors duration-200 m-4">
-            تصدير التقارير
-        </button>
-        <div id="exportDropdown" class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 hidden z-10">
-            <a href="#" id="exportPdfBtn" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تصدير PDF</a>
-            <a href="#" id="exportExcelBtn" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">تصدير Excel</a>
-        </div>
+    <button id="importExcelBtn" class="bg-primary-dark text-white px-4 py-2 rounded-lg hover:bg-primary-medium-hover transition-colors duration-200 m-2 cursor-pointer">
+        استيراد
+    </button>
     </div>
-</div>
 
-<div id="salesReportsContent" class="report-section mb-6">
-    <h2 class="text-xl font-semibold mb-4">تقارير المبيعات</h2>
+<div id="generalReportsContent" class="report-section mb-6">
+    <h2 class="text-xl font-semibold mb-4">جميع التقارير</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="loading-message">جاري تحميل تقارير المبيعات...</div>
-    </div>
-</div>
-
-<div id="userReportsContent" class="report-section">
-    <h2 class="text-xl font-semibold mb-4">تقارير المستخدمين</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="loading-message">جاري تحميل تقارير المستخدمين...</div>
+        <div class="loading-message">جاري تحميل التقارير...</div>
     </div>
 </div>
 
@@ -35,7 +29,7 @@
     aria-labelledby="newReportTitle"
 >
     <div
-        class="relative **w-11/12 max-w-2xl** rounded-md border bg-white p-5 shadow-lg **h-auto**"
+        class="relative w-11/12 max-w-2xl rounded-md border bg-white p-5 shadow-lg h-auto"
         role="document"
     >
         <h3 id="newReportTitle" class="mb-4 text-lg font-bold">إنشاء تقرير جديد</h3>

@@ -3,8 +3,8 @@ service cloud.firestore {
   match /databases/{database}/documents {
     // Rule for the 'reports' collection
     match /reports/{reportId} {
-      allow read: if true;    // Anyone can read
-      allow write: if false;  // No one can write (for now)
+      allow read: if true;    // Anyone can read (consider changing this if reports should be private)
+      allow write: if request.auth != null; // Only authenticated users can write
     }
 
     // Rule for the 'dashboardStats' collection
@@ -22,10 +22,5 @@ service cloud.firestore {
     match /users/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
-
-    // This rule allows no access by default to other collections, uncomment if you need them:
-    // match /{document=**} {
-    //    allow read, write: if false;
-    // }
   }
 }

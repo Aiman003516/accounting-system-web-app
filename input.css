@@ -1,16 +1,63 @@
 @import "tailwindcss";
 
-/* Define your custom colors here using Tailwind v4 @theme directive */
-
+/* Define your custom colors using Tailwind's color system */
 @theme {
+  /* Define custom color names directly */
   --color-primary-dark: #0F3D3E;
   --color-primary-medium: #467373;
   --color-primary-light: #D2E8E3;
   --color-text-light: #FFFFFF;
   --color-text-dark: #333333;
-  --color-primary-medium-hover: #3a6161;
+
+  /* Explicitly define the hover color variable */
+  --color-primary-medium-hover: #5E8C8C; /* Ensure this color is noticeably different */
   --color-primary-light-hover: #b8d0cb;
   --color-dashboard-bg: #F4F7F6;
   --color-card-border: #E0E0E0;
 }
 
+/* Any other base styles or components */
+.export-btn {
+    /* Ensure no conflicting color here from old v3 setup */
+    cursor: pointer;
+    font-weight: 500;
+}
+.export-btn:hover {
+    text-decoration: none; /* Keep this change */
+}
+
+/*
+ * Crucial for Tailwind v4: Define custom utility classes for your custom colors
+ * that are not automatically mapped by @theme's default utility generation.
+ * This makes classes like 'bg-primary-medium-hover' available.
+ */
+@layer utilities {
+  .bg-primary-medium {
+    background-color: var(--color-primary-medium);
+  }
+  .bg-primary-medium-hover {
+    background-color: var(--color-primary-medium-hover);
+  }
+  .bg-primary-dark {
+    background-color: var(--color-primary-dark);
+  }
+  .bg-primary-light {
+    background-color: var(--color-primary-light);
+  }
+  .bg-primary-light-hover {
+    background-color: var(--color-primary-light-hover);
+  }
+  .bg-dashboard-bg {
+    background-color: var(--color-dashboard-bg);
+  }
+  .border-card-border { /* Use border- for border colors */
+    border-color: var(--color-card-border);
+  }
+  /* Repeat for text colors if you use them directly like 'text-text-light' */
+  .text-text-light {
+    color: var(--color-text-light);
+  }
+  .text-text-dark {
+    color: var(--color-text-dark);
+  }
+}

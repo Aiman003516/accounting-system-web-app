@@ -56,15 +56,18 @@ export function showError(message = 'حدث خطأ. يرجى المحاولة ل
 export function createReportCard(report) {
     const typeClass = report.type === 'sales' ? 'sales-badge' : report.type === 'users' ? 'users-badge' : 'financial-badge';
     return `
-        <div class="report-card flex items-center justify-between p-4 bg-white rounded-lg shadow-sm border border-gray-200">
+        <div class="report-card flex items-center justify-between p-4 bg-white rounded-lg shadow-sm border border-gray-200" data-report-id="${report.id}">
             <div>
                 <h4 class="text-md font-semibold text-gray-800">${report.name}</h4>
                 <p class="report-date text-sm text-gray-500">تم الإنشاء في: ${formatDate(report.createdAt)}</p>
-                <p class="text-gray-600 mt-1 text-sm">${report.content}</p>
-            </div>
+                </div>
             <div class="flex flex-col items-end">
                 <span class="report-type-badge ${typeClass} mb-2">${getTypeName(report.type)}</span>
-                <button onclick="window.exportSingleReport('${report.id}')" class="export-btn text-blue-600 hover:underline">تصدير</button>
+                <div class="flex gap-2">
+                    <button data-report-id="${report.id}" data-export-type="pdf" class="export-pdf-btn bg-primary-medium text-white cursor-pointer px-3 py-1 rounded hover:bg-primary-medium-hover transition-colors duration-200">تصدير PDF</button>
+                    <button data-report-id="${report.id}" data-export-type="excel" class="export-excel-btn bg-primary-medium text-white px-3 py-1 rounded cursor-pointer hover:bg-primary-medium-hover transition-colors duration-200">تصدير Excel</button>
+                    <button data-report-id="${report.id}" class="delete-btn bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition-colors cursor-pointer duration-200">حذف</button>
+                </div>
             </div>
         </div>
     `;
