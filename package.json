@@ -23,6 +23,7 @@
     "@tailwindcss/cli": "^4.1.10"
   },
   "dependencies": {
+    "pdfmake": "^0.2.20",
     "tailwindcss": "^4.1.10"
   }
 }

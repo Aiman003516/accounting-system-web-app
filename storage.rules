@@ -1,12 +1,11 @@
 rules_version = '2';
-
-// Craft rules based on data in your Firestore database
-// allow write: if firestore.get(
-//    /databases/(default)/documents/users/$(request.auth.uid)).data.isAdmin;
 service firebase.storage {
   match /b/{bucket}/o {
     match /{allPaths=**} {
-      allow read, write: if false;
+      // Allow read and write access only if the user is authenticated.
+      // This means a user must be signed in to your Firebase project
+      // (e.g., via Email/Password, Google Sign-In, etc.)
+      allow read, write: if request.auth != null;
     }
   }
 }
